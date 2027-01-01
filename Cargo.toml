@@ -30,7 +30,7 @@ categories = ["rendering::data-formats", "graphics", "game-development"]
 #     blinc_platform = { path = "crates/blinc_platform" }
 #     blinc_canvas_kit = { path = "packages/blinc_canvas_kit" }
 blinc_core = "0.7"
-blinc_canvas_kit = "0.5"
+blinc_canvas_kit = "0.6"
 # Optional cross-platform asset loader integration. Gated behind the
 # `platform-assets` feature so pure-desktop users can keep depending
 # on `std::fs` via `load_path` without pulling in the platform crate.
