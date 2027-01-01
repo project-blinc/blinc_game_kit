@@ -1,12 +1,12 @@
 [package]
 name = "blinc_game_kit"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
-description = "Game / 3D-asset toolkit for Blinc — bundles the glTF 2.0 loader (formerly blinc_gltf) and the runtime skeleton poser (formerly blinc_skeleton) into one crate"
+description = "glTF 2.0 loading and skeletal animation for Blinc"
 repository = "https://github.com/project-blinc/blinc_game_kit"
 readme = "README.md"
-rust-version = "1.75"
+rust-version = "1.89"
 keywords = ["gltf", "3d", "skeleton", "animation", "blinc"]
 categories = ["rendering::data-formats", "graphics", "game-development"]
 
