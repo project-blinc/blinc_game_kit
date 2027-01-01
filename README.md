@@ -87,7 +87,7 @@ loop {
 In `Cargo.toml`:
 
 ```diff
--blinc_gltf = { git = "...", rev = "...", features = ["platform-assets", "bc-encode"] }
--blinc_skeleton = { git = "...", rev = "..." }
-+blinc_game_kit = { git = "...", rev = "...", features = ["platform-assets", "bc-encode"] }
+-blinc_gltf = { version = "0.1", features = ["platform-assets", "bc-encode"] }
+-blinc_skeleton = "0.1"
++blinc_game_kit = { version = "0.1", features = ["platform-assets", "bc-encode"] }
 ```
