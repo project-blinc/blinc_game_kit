@@ -1,21 +1,20 @@
 # blinc_game_kit
 
-Game / 3D-asset toolkit for [Blinc](https://github.com/project-blinc/Blinc).
+Load glTF 2.0 models and play their skeletal animations in [Blinc](https://github.com/project-blinc/Blinc).
 
-Merges the former [`blinc_gltf`](https://github.com/project-blinc/blinc_gltf)
-(loader) + [`blinc_skeleton`](https://github.com/project-blinc/blinc_skeleton)
-(runtime poser) into a single crate so consumers carry one git pin
-instead of two and feature gating lives in one place.
+`blinc_game_kit` reads `.glb` and `.gltf` files and turns them into Blinc types: meshes, materials, a node tree, skeletons and animation clips. A runtime poser then plays the clips and gives you skinning matrices for the GPU on every frame. Pair it with `blinc_canvas_kit::SceneKit3D` to show a model in a window.
 
+## Install
 
+```toml
+[dependencies]
+blinc_game_kit = "0.1"
+blinc_canvas_kit = "0.6" # for SceneKit3D in the example
+```
 
 https://github.com/user-attachments/assets/e1c4179c-40b4-42e6-a8d2-4aa0d5c57a43
 
-
-
-Re-exposes both API surfaces behind top-level modules so the original
-`blinc_gltf::Foo` / `blinc_skeleton::Bar` mental model carries over
-verbatim:
+## Example
 
 ```rust
 use blinc_game_kit::gltf::load_glb;
@@ -75,7 +74,9 @@ loop {
   glTF textures. Adds ~50-150 ms per 2K × 2K texture to async load,
   but cuts GPU VRAM ~4-8× for material textures.
 
-## Migrating from blinc_gltf + blinc_skeleton
+## Migrating from blinc_gltf and blinc_skeleton
+
+This crate replaces both. Each of the old crates is now a module, so the paths change and the types do not.
 
 ```diff
 -use blinc_gltf::{load_glb, GltfScene};
@@ -87,7 +88,7 @@ loop {
 In `Cargo.toml`:
 
 ```diff
--blinc_gltf = { version = "0.1", features = ["platform-assets", "bc-encode"] }
--blinc_skeleton = "0.1"
+-blinc_gltf = { git = "https://github.com/project-blinc/blinc_gltf", rev = "...", features = ["platform-assets", "bc-encode"] }
+-blinc_skeleton = { git = "https://github.com/project-blinc/blinc_skeleton", rev = "..." }
 +blinc_game_kit = { version = "0.1", features = ["platform-assets", "bc-encode"] }
 ```

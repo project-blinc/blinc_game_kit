@@ -1,15 +1,9 @@
-//! Game / 3D-asset toolkit for Blinc.
+//! glTF 2.0 loading and skeletal animation for Blinc.
 //!
-//! Bundles the two sibling crates `blinc_gltf` (glTF 2.0 loader, maps
-//! meshes / materials / nodes / skins / animations into `blinc_core`
-//! types) and `blinc_skeleton` (runtime poser that evaluates
-//! animations and emits GPU-ready skinning matrices) into a single
-//! package so consumers pull one git pin instead of two and feature
-//! gating lives in one place.
-//!
-//! Re-exports live behind two top-level modules so the
-//! `blinc_gltf::Foo` / `blinc_skeleton::Bar` mental model carries
-//! over verbatim:
+//! The [`gltf`](crate::gltf) module reads `.glb` and `.gltf` files and maps meshes,
+//! materials, nodes, skins and animations into `blinc_core` types. The
+//! [`skeleton`](crate::skeleton) module plays the animations: it evaluates the clips each
+//! frame and emits GPU-ready skinning matrices.
 //!
 //! ```ignore
 //! use blinc_game_kit::gltf::load_glb;
@@ -19,7 +13,7 @@
 //! let mut player = Player::new(&scene.skeletons[0], &scene.animations[0]);
 //! ```
 //!
-//! See the per-module docs for the loader / poser surfaces.
+//! See the per-module docs for the loader and the poser.
 
 pub mod gltf;
 pub mod skeleton;
